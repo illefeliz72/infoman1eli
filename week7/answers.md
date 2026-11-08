@@ -100,9 +100,6 @@ LIMIT 5;
 | R. Wilson ($71000) |
 | E. Taylor ($49000) |
 
-### Evidence
-- **Screenshot/Text Output Location:** `week7/screenshots/task2_instructor_details.png`
-
 ---
 
 ## Task 3: Project Deadline Analysis
@@ -130,9 +127,6 @@ ORDER BY
 - `DATEDIFF(due_date, assigned_date)` calculates the number of days between assignment start and due date.
 - Standard SQL evaluates `WHERE` clauses before column aliasing takes effect; thus `DATEDIFF(...) > 14` is evaluated directly in the `WHERE` clause.
 - `ORDER BY Days_To_Complete DESC` sorts the results from the longest completion timeframe to the shortest.
-
-### Evidence
-- **Screenshot Location:** `week7/screenshots/task3_deadline_analysis.png`
 
 ---
 
