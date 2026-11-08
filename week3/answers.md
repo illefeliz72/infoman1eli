@@ -25,8 +25,6 @@
    * **Pet side:** Mandatory One (`|--|`) — A vaccination record only exists if it belongs to a pet.
    * **Vaccination Record side:** Optional Many (`|--o<`) — A pet might have 0, 1, or several vaccination records.
 
-## Task 3 — Build the Logical ERD
-[erd_diagram.drawio.png]
 
 ## Task 4 — Translate to Relational Schema Notation
 * **owners**(__owner_id__, first_name, last_name, phone_number)
@@ -51,9 +49,3 @@
 * *"A veterinarian, identified by a vet ID, full name, and specialization..."* → Covered in `veterinarians` with `vet_id`, `first_name`, `last_name`, and `specialization`.
 * *"...each pet's vaccination history, consisting of a vaccine name and vaccination date... cannot be uniquely identified or looked up on its own."* → Covered in `vaccination_records` using a composite primary key with `pet_id*`, `vaccine_name`, and `vaccination_date`.
 
-## Self-Check
-
-- [ ] All tasks committed with individual, meaningful commit messages
-- [ ] All files placed inside `week3/`
-- [ ] This file completed `answers.md`
-- [ ] Repository link pasted into Moodle (no files uploaded)

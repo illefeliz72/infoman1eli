@@ -178,8 +178,7 @@ In this audit query:
 3. Consequently, every returned record is guaranteed to contain `'ADV'` in its course code, while satisfying at least one of the two audit triggers.
 4. `ORDER BY course_name ASC` organizes the resulting records alphabetically.
 
-### Evidence
-- **Screenshot Location:** `week7/screenshots/task4_data_audit.png`
+
 
 ---
 
@@ -199,10 +198,5 @@ infoman1/
         └── task4_data_audit.png
 ```
 
-### Recommended Git Commands for Submission
 
-```bash
-git add week7/answers.md week7/screenshots/
-git commit -m "Task 1-4: Complete Lab 7 SQL queries, formatted answers.md and screenshots"
-git push origin main
 ```
