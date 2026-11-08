@@ -3,15 +3,6 @@
 
 ---
 
-## Database Import & Setup Verification
-
-Before attempting the tasks, the `university_db.sql` file was imported into MySQL CLI using the following steps:
-
-```bash
-cd Documents/infoman1/week7
-mysql -u root -p < university_db.sql
-```
-
 ### Verification SQL
 
 ```sql
@@ -57,8 +48,6 @@ WHERE
 2. `last_name LIKE 'S%'`: Filters students whose last names start with the letter 'S'.
 3. `NOT (section = 'Online')`: Excludes students enrolled in the 'Online' section.
 
-### Evidence
-- **Screenshot Location:** `week7/screenshots/task1_complex_student_roster.png`
 
 ---
 
