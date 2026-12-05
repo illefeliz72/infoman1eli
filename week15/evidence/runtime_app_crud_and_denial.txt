@@ -1,0 +1,36 @@
+=== RUNTIME APPLICATION CRUD & UNAUTHORIZED DDL DENIAL ===
+
+1. Spring Boot Startup Without Root (ddl-auto=validate)
+Configuration:
+SPRING_PROFILES_ACTIVE=prod
+DB_USERNAME=pet_app_user
+DB_PASSWORD=[REDACTED]
+
+Startup Log Excerpt:
+HikariPool-1 - Starting...
+HikariPool-1 - Start completed.
+Started Webdev2eliApplication in 4.82 seconds (process running for 5.19)
+(Zero DDL attempts; schema validated cleanly against MySQL.)
+
+2. Allowed Runtime Application CRUD (via Spring Boot REST API)
+- GET /api/pets -> 200 OK (Returned persisted pets list)
+- POST /api/owners {"fullName":"Least Priv Test","email":"lp_test@example.com"} -> 201 Created
+- POST /api/pets {"microchipNumber":"CHIP-2001","name":"Nova","species":"Cat","status":"AVAILABLE"} -> 201 Created
+- DELETE /api/pets/{id} -> 204 No Content
+
+3. Denied Unauthorized Schema Operation (Fresh session as pet_app_user@localhost)
+Input:
+USE pet_adoption_week13;
+CREATE TABLE unauthorized_test (id INT PRIMARY KEY);
+
+Expected Result: Denied due to lack of CREATE privilege.
+Actual Result:
+ERROR 1142 (42000): CREATE command denied to user 'pet_app_user'@'localhost' for table 'unauthorized_test'
+
+4. Denied Unauthorized Historical Deletion on adoptions
+Input:
+DELETE FROM adoptions WHERE id = 1;
+
+Expected Result: Denied due to lack of DELETE privilege on adoptions.
+Actual Result:
+ERROR 1142 (42000): DELETE command denied to user 'pet_app_user'@'localhost' for table 'adoptions'

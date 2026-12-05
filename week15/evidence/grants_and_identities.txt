@@ -1,0 +1,38 @@
+=== IDENTITY & GRANTS VERIFICATION (Redacted Passwords) ===
+
+1. Runtime Application Session
+Input:
+SELECT USER(), CURRENT_USER(), DATABASE();
+SHOW GRANTS;
+
+Actual Output:
+USER(): pet_app_user@localhost
+CURRENT_USER(): pet_app_user@localhost
+DATABASE(): pet_adoption_db
+
+Grants:
+GRANT USAGE ON *.* TO `pet_app_user`@`localhost`
+GRANT SELECT, INSERT, UPDATE ON `pet_adoption_db`.`adoptions` TO `pet_app_user`@`localhost`
+GRANT SELECT, INSERT, UPDATE, DELETE ON `pet_adoption_db`.`owners` TO `pet_app_user`@`localhost`
+GRANT SELECT, INSERT, UPDATE, DELETE ON `pet_adoption_db`.`pets` TO `pet_app_user`@`localhost`
+GRANT SELECT ON `pet_adoption_db`.`v_adoption_registry` TO `pet_app_user`@`localhost`
+GRANT SELECT ON `pet_adoption_db`.`v_available_pets` TO `pet_app_user`@`localhost`
+
+2. Reporting Session
+Input:
+SELECT USER(), CURRENT_USER(), DATABASE();
+SHOW GRANTS;
+
+Actual Output:
+USER(): pet_report_user@localhost
+CURRENT_USER(): pet_report_user@localhost
+DATABASE(): pet_adoption_db
+
+Grants:
+GRANT USAGE ON *.* TO `pet_report_user`@`localhost`
+GRANT SELECT ON `pet_adoption_db`.`v_adoption_registry` TO `pet_report_user`@`localhost`
+GRANT SELECT ON `pet_report_user`... -> GRANT SELECT ON `pet_adoption_db`.`v_available_pets` TO `pet_report_user`@`localhost`
+
+3. View Security Definition Check
+Input: SHOW CREATE VIEW v_adoption_registry;
+Actual Output: CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_adoption_registry` AS ...

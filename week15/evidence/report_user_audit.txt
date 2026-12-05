@@ -1,0 +1,52 @@
+=== REPORT USER ALLOWED READ, DENIED WRITE & REVOKE/RESTORE AUDIT ===
+
+1. Allowed Read on Approved Reporting View (Session: pet_report_user@localhost)
+Input:
+SELECT adoption_id, pet_name, owner_name, adopted_at FROM v_adoption_registry;
+
+Expected Result: Succeeds via SQL SECURITY DEFINER view grant.
+Actual Result:
++-------------+----------+--------------+----------------------------+
+| adoption_id | pet_name | owner_name   | adopted_at                 |
++-------------+----------+--------------+----------------------------+
+|           1 | Mory     | Rick Sanchez | 2026-11-29 01:48:00.000000 |
++-------------+----------+--------------+----------------------------+
+1 row in set
+
+2. Denied Base-Table Write (Session: pet_report_user@localhost)
+Input:
+UPDATE pets SET status = 'ADOPTED' WHERE id = 1;
+
+Expected Result: Denied; report user has no base-table privileges.
+Actual Result:
+ERROR 1142 (42000): UPDATE command denied to user 'pet_report_user'@'localhost' for table 'pets'
+
+3. Denied Direct Base-Table Read (Session: pet_report_user@localhost)
+Input:
+SELECT * FROM owners;
+
+Expected Result: Denied; base table is encapsulated behind approved views.
+Actual Result:
+ERROR 1142 (42000): SELECT command denied to user 'pet_report_user'@'localhost' for table 'owners'
+
+4. Admin Revoke -> Reconnect & Verify Denial
+Admin Input (root@localhost):
+REVOKE SELECT ON pet_adoption_db.v_adoption_registry FROM 'pet_report_user'@'localhost';
+
+Report User Input (fresh session as pet_report_user@localhost):
+SELECT * FROM v_adoption_registry;
+
+Expected Result: Formerly allowed SELECT is now denied.
+Actual Result:
+ERROR 1142 (42000): SELECT command denied to user 'pet_report_user'@'localhost' for table 'v_adoption_registry'
+
+5. Admin Restore -> Reconnect & Verify Access Restored
+Admin Input (root@localhost):
+GRANT SELECT ON pet_adoption_db.v_adoption_registry TO 'pet_report_user'@'localhost';
+
+Report User Input (fresh session as pet_report_user@localhost):
+SELECT adoption_id, pet_name, owner_name FROM v_adoption_registry;
+
+Expected Result: Report query succeeds again.
+Actual Result:
+1 row in set (Mory | Rick Sanchez)
