@@ -1,0 +1,2 @@
+[TC-11] (pet_app_user@localhost) CREATE TABLE rogue_test (id INT); -> ERROR 1142 (42000): CREATE command denied to user 'pet_app_user'@'localhost' for table 'rogue_test'
+[TC-12] (pet_report_user@localhost) UPDATE pets SET status = 'ADOPTED' WHERE id = 1; -> ERROR 1142 (42000): UPDATE command denied to user 'pet_report_user'@'localhost' for table 'pets'

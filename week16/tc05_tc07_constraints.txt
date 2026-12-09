@@ -1,0 +1,3 @@
+[TC-05] INSERT INTO pets (microchip_number, name, species, status) VALUES ('CHIP-9999', 'BadStatusPet', 'Cat', 'RESERVED'); -> ERROR 3819 (HY000): Check constraint 'chk_pets_status' is violated.
+[TC-06] POST /api/pets {"microchipNumber":"CHIP-1001",...} -> 409 Conflict (ERROR 1062: Duplicate entry 'CHIP-1001') | Buddy unchanged.
+[TC-07] INSERT INTO adoptions (pet_id, owner_id, adopted_at, notes) VALUES (1, 99999, NOW(), 'Invalid FK test'); -> ERROR 1452 (23000): Cannot add or update a child row.

@@ -1,0 +1,2 @@
+[TC-09] POST /api/adoptions {"petId":3,"ownerId":1} -> pets id=3 status='ADOPTED', owner_id=1; adoptions row inserted.
+[TC-10] UPDATE pets SET status='ADOPTED', owner_id=2 WHERE id=2; -> INSERT INTO adoptions (pet_id=2, owner_id=99999) fails (ERROR 1452) -> ROLLBACK -> pets id=2 reverted to 'AVAILABLE', owner_id=NULL.

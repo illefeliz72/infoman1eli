@@ -1,0 +1,5 @@
+[TC-01] POST /api/owners {"fullName":"Sam Taylor","email":"sam@example.com","phone":"555-0199"} -> 201 Created | SQL: (4, 'Sam Taylor', 'sam@example.com')
+[TC-02] GET /api/pets?species=Dog -> 200 OK | GET /api/pets/1 -> 200 OK (Buddy, CHIP-1001)
+[TC-03] PUT /api/pets/1 (breed='Labrador Mix') -> 200 OK | SQL: (1, 'Labrador Mix')
+[TC-04] DELETE /api/pets/5 -> 204 No Content | GET /api/pets/5 -> 404 Not Found
+[TC-13] GET /api/pets/99999 -> 404 Not Found | PUT /api/pets/99999 -> 404 Not Found (0 rows updated)

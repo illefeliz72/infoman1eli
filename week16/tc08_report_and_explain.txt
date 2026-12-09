@@ -1,0 +1,10 @@
+Report Output:
+owner_id | full_name    | total_adoptions
+1        | Alex Rivera  | 0
+2        | Jamie Cruz   | 0
+3        | Rick Sanchez | 1
+
+EXPLAIN Output:
+1 | SIMPLE | a | ALL    | NULL    | 1 | Using filesort
+1 | SIMPLE | p | eq_ref | PRIMARY | 1 | Using where
+1 | SIMPLE | o | eq_ref | PRIMARY | 1 | NULL
